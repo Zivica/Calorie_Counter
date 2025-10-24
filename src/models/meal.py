@@ -16,7 +16,7 @@ class Meal:
     def get_total_protein(self) -> float:
         total_p = 0
         for food in self.foods:
-            total_p += food.protein
+            total_p += food.food_protein
         return float(total_p)
 
     def get_total_fats(self) -> float:
