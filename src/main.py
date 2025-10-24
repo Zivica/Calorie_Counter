@@ -1,28 +1,8 @@
-import PyQt6
-from PyQt6.QtWidgets import QApplication, QMainWindow, QMessageBox
-import sys
 from models.food import Food
+from models.meal import Meal
 from models.user import User
 
-user = User(
-    username="mihajlo",
-    password="secure123",
-    name="Mihajlo",
-    age=25,
-    gender="male",
-    height=180.0,
-    current_weight=75.0,
-    goal_weight=70.0,
-    activity="moderately"
-)
-
-print(f"\n=== User: {user.name} ===")
-print(f"Maintenance calories: {user.maintain}")
-print(f"Weight loss calories: {user.lose}")
-print(f"Weight gain calories: {user.gain}")
-
-
-# Create a test food item
+# Create some foods
 apple = Food(
     food_name="Apple",
     food_price=50,
@@ -33,4 +13,23 @@ apple = Food(
     food_vitamin="Vitamin C"
 )
 
-print(apple)
+chicken = Food(
+    food_name="Grilled Chicken Breast",
+    food_price=300,
+    food_calories=165,
+    food_protein=31.0,
+    food_fats=3.6,
+    food_carbs=0.0,
+    food_vitamin="Vitamin B6"
+)
+
+# Create a meal and add foods
+lunch = Meal("Lunch")
+lunch.add_food(apple)
+lunch.add_food(chicken)
+
+# Test the meal
+print(lunch)
+print(f"Total protein: {lunch.get_total_protein()}g")
+print(f"Total fats: {lunch.get_total_fats()}g")
+print(f"Total carbs: {lunch.get_total_carbs()}g")
